@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.BusUserMapper">
+    
+    <resultMap type="BusUser" id="BusUserResult">
+        <result property="id"    column="id"    />
+        <result property="username"    column="username"    />
+        <result property="password"    column="password"    />
+        <result property="status"    column="status"    />
+        <result property="remarks"    column="remarks"    />
+        <result property="companyName"    column="company_name"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="isAgent"    column="is_agent"    />
+        <result property="openid"    column="openid"    />
+        <result property="proxyLevel"    column="proxy_level"    />
+        <result property="paymentImage"    column="payment_image"    />
+    </resultMap>
+
+    <sql id="selectBusUserVo">
+        select id, username, password, status, remarks, company_name, create_time, is_agent,openid,proxy_level,payment_image from bus_user
+    </sql>
+
+    <select id="selectBusUserList" parameterType="BusUser" resultMap="BusUserResult">
+        <include refid="selectBusUserVo"/>
+        <where>  
+            <if test="id != null "> and id = #{id}</if>
+            <if test="username != null  and username != ''"> and username like concat('%', #{username}, '%')</if>
+            <if test="password != null  and password != ''"> and password = #{password}</if>
+            <if test="status != null "> and status = #{status}</if>
+            <if test="remarks != null  and remarks != ''"> and remarks like concat('%', #{remarks}, '%')</if>
+            <if test="companyName != null  and companyName != ''"> and company_name like concat('%', #{companyName}, '%')</if>
+            <if test="createTime != null "> and create_time = #{createTime}</if>
+            <if test="isAgent != null "> and is_agent = #{isAgent}</if>
+            <if test="openid != null "> and openid = #{openid}</if>
+            <if test="proxyLevel != null "> and proxy_level = #{proxyLevel}</if>
+            <if test="paymentImage != null "> and payment_image = #{paymentImage}</if>
+        </where>
+    </select>
+    
+    <select id="selectBusUserById" parameterType="Long" resultMap="BusUserResult">
+        <include refid="selectBusUserVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertBusUser" parameterType="BusUser" useGeneratedKeys="true" keyProperty="id">
+        insert into bus_user
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="username != null">username,</if>
+            <if test="password != null">password,</if>
+            <if test="status != null">status,</if>
+            <if test="remarks != null">remarks,</if>
+            <if test="companyName != null">company_name,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="isAgent != null">is_agent,</if>
+            <if test="openid != null">openid,</if>
+            <if test="proxyLevel != null">proxy_level,</if>
+            <if test="paymentImage != null">payment_image,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="username != null">#{username},</if>
+            <if test="password != null">#{password},</if>
+            <if test="status != null">#{status},</if>
+            <if test="remarks != null">#{remarks},</if>
+            <if test="companyName != null">#{companyName},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="isAgent != null">#{isAgent},</if>
+            <if test="openid != null">#{openid},</if>
+            <if test="proxyLevel != null">#{proxyLevel},</if>
+            <if test="paymentImage != null">#{paymentImage},</if>
+         </trim>
+    </insert>
+
+    <update id="updateBusUser" parameterType="BusUser">
+        update bus_user
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="username != null">username = #{username},</if>
+            <if test="password != null">password = #{password},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="remarks != null">remarks = #{remarks},</if>
+            <if test="companyName != null">company_name = #{companyName},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="isAgent != null">is_agent = #{isAgent},</if>
+            <if test="openid != null">openid=#{openid},</if>
+            <if test="proxyLevel != null">proxy_level= #{proxyLevel},</if>
+            <if test="paymentImage != null">payment_image=#{paymentImage}</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteBusUserById" parameterType="Long">
+        delete from bus_user where id = #{id}
+    </delete>
+
+    <delete id="deleteBusUserByIds" parameterType="String">
+        delete from bus_user where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

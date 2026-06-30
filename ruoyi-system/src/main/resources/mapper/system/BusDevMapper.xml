@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.BusDevMapper">
+    
+    <resultMap type="BusDev" id="BusDevResult">
+        <result property="id"    column="id"    />
+        <result property="devName"    column="dev_name"    />
+        <result property="devUuid"    column="dev_uuid"    />
+        <result property="devType"    column="dev_type"    />
+        <result property="devVersion"    column="dev_version"    />
+        <result property="isOnline"    column="is_online"    />
+        <result property="belongUserid"    column="belong_userId"    />
+        <result property="heartbeatTime"    column="heartbeat_time"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="remarks"    column="remarks"    />
+        <result property="expirationTime"    column="expiration_time"    />
+        <result property="devDisable"    column="dev_disable"    />
+        <result property="proxyUser"    column="proxy_user"    />
+    </resultMap>
+
+    <sql id="selectBusDevVo">
+        select id, dev_name, dev_uuid, dev_type, dev_version, is_online, belong_userId, heartbeat_time, create_time, remarks, expiration_time, dev_disable, proxy_user from bus_dev
+    </sql>
+
+    <select id="selectBusDevList" parameterType="BusDev" resultMap="BusDevResult">
+        <include refid="selectBusDevVo"/>
+        <where>  
+            <if test="id != null "> and id = #{id}</if>
+            <if test="devName != null  and devName != ''"> and dev_name like concat('%', #{devName}, '%')</if>
+            <if test="devUuid != null  and devUuid != ''"> and dev_uuid like concat('%', #{devUuid}, '%')</if>
+            <if test="devType != null  and devType != ''"> and dev_type = #{devType}</if>
+            <if test="devVersion != null  and devVersion != ''"> and dev_version = #{devVersion}</if>
+            <if test="belongUserid != null "> and belong_userId = #{belongUserid}</if>
+            <if test="params.beginHeartbeatTime != null and params.beginHeartbeatTime != '' and params.endHeartbeatTime != null and params.endHeartbeatTime != ''"> and heartbeat_time between #{params.beginHeartbeatTime} and #{params.endHeartbeatTime}</if>
+            <if test="createTime != null "> and create_time = #{createTime}</if>
+            <if test="remarks != null  and remarks != ''"> and remarks like concat('%', #{remarks}, '%')</if>
+            <if test="expirationTime != null "> and expiration_time = #{expirationTime}</if>
+            <if test="devDisable != null "> and dev_disable = #{devDisable}</if>
+            <if test="proxyUser != null "> and proxy_user = #{proxyUser}</if>
+        </where>
+    </select>
+    
+    <select id="selectBusDevById" parameterType="Long" resultMap="BusDevResult">
+        <include refid="selectBusDevVo"/>
+        where id = #{id}
+    </select>
+    <select id="selectBusDevByUseridAndUuid" parameterType="BusDev" resultMap="BusDevResult">
+        <include refid="selectBusDevVo"/>
+        <where>
+            <if test="devUuid != null  and devUuid != ''"> and dev_uuid like concat('%', #{devUuid}, '%')</if>
+            <if test="belongUserid != null "> and belong_userId = #{belongUserid}</if>
+
+        </where>
+    </select>
+    <select id="selectBusDevByUuid" parameterType="Long" resultMap="BusDevResult">
+        <include refid="selectBusDevVo"/>
+        <where>
+            <if test="devUuid != null  and devUuid != ''"> and dev_uuid = #{uuid}</if>
+
+        </where>
+    </select>
+    <update id="updateBusDevByUuid"   parameterType="BusDev">
+        update bus_dev
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="devName != null">dev_name = #{devName},</if>
+            <if test="devType != null">dev_type = #{devType},</if>
+            <if test="devVersion != null">dev_version = #{devVersion},</if>
+            <if test="isOnline != null">is_online = #{isOnline},</if>
+            <if test="belongUserid != null">belong_userId = #{belongUserid},</if>
+            <if test="heartbeatTime != null">heartbeat_time = #{heartbeatTime},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="remarks != null">remarks = #{remarks},</if>
+            <if test="expirationTime != null">expiration_time = #{expirationTime},</if>
+            <if test="devDisable != null">dev_disable = #{devDisable},</if>
+            <if test="proxyUser != null">proxy_user = #{proxyUser},</if>
+        </trim>
+        where dev_uuid = #{devUuid}
+    </update>
+
+    <insert id="insertBusDev" parameterType="BusDev" useGeneratedKeys="true" keyProperty="id">
+        insert into bus_dev
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="devName != null">dev_name,</if>
+            <if test="devUuid != null">dev_uuid,</if>
+            <if test="devType != null">dev_type,</if>
+            <if test="devVersion != null">dev_version,</if>
+            <if test="isOnline != null">is_online,</if>
+            <if test="belongUserid != null">belong_userId,</if>
+            <if test="heartbeatTime != null">heartbeat_time,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="remarks != null">remarks,</if>
+            <if test="expirationTime != null">expiration_time,</if>
+            <if test="devDisable != null">dev_disable,</if>
+            <if test="proxyUser != null">proxy_user,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="devName != null">#{devName},</if>
+            <if test="devUuid != null">#{devUuid},</if>
+            <if test="devType != null">#{devType},</if>
+            <if test="devVersion != null">#{devVersion},</if>
+            <if test="isOnline != null">#{isOnline},</if>
+            <if test="belongUserid != null">#{belongUserid},</if>
+            <if test="heartbeatTime != null">#{heartbeatTime},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="remarks != null">#{remarks},</if>
+            <if test="expirationTime != null">#{expirationTime},</if>
+            <if test="devDisable != null">#{devDisable},</if>
+            <if test="proxyUser != null">#{proxyUser},</if>
+         </trim>
+    </insert>
+
+    <update id="updateBusDev" parameterType="BusDev">
+        update bus_dev
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="devName != null">dev_name = #{devName},</if>
+            <if test="devUuid != null">dev_uuid = #{devUuid},</if>
+            <if test="devType != null">dev_type = #{devType},</if>
+            <if test="devVersion != null">dev_version = #{devVersion},</if>
+            <if test="isOnline != null">is_online = #{isOnline},</if>
+            <if test="belongUserid != null">belong_userId = #{belongUserid},</if>
+            <if test="heartbeatTime != null">heartbeat_time = #{heartbeatTime},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="remarks != null">remarks = #{remarks},</if>
+            <if test="expirationTime != null">expiration_time = #{expirationTime},</if>
+            <if test="devDisable != null">dev_disable = #{devDisable},</if>
+            <if test="proxyUser != null">proxy_user = #{proxyUser},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteBusDevById" parameterType="Long">
+        delete from bus_dev where id = #{id}
+    </delete>
+
+    <delete id="deleteBusDevByIds" parameterType="String">
+        delete from bus_dev where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

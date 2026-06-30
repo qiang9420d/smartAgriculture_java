@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.BusWithdrawalMapper">
+    
+    <resultMap type="BusWithdrawal" id="BusWithdrawalResult">
+        <result property="Id"    column="Id"    />
+        <result property="amount"    column="amount"    />
+        <result property="state"    column="state"    />
+        <result property="remark"    column="remark"    />
+        <result property="remark2"    column="remark2"    />
+        <result property="crateTime"    column="crateTime"    />
+        <result property="WithdrawalNum"    column="WithdrawalNum"    />
+        <result property="payeeCode"    column="payeeCode"    />
+        <result property="payeePhone"    column="payeePhone"    />
+        <result property="createUserId"    column="createUserId"    />
+        <result property="completeTime"    column="completeTime"    />
+    </resultMap>
+
+    <sql id="selectBusWithdrawalVo">
+        select Id, amount, state, remark, remark2, crateTime, WithdrawalNum, payeeCode, payeePhone, createUserId, completeTime from bus_withdrawal
+    </sql>
+
+    <select id="selectBusWithdrawalList" parameterType="BusWithdrawal" resultMap="BusWithdrawalResult">
+        <include refid="selectBusWithdrawalVo"/>
+        <where>  
+            <if test="amount != null "> and amount = #{amount}</if>
+            <if test="state != null "> and state = #{state}</if>
+            <if test="remark != null  and remark != ''"> and remark like concat('%', #{remark}, '%')</if>
+            <if test="remark2 != null  and remark2 != ''"> and remark2 like concat('%', #{remark2}, '%')</if>
+            <if test="params.beginCrateTime != null and params.beginCrateTime != '' and params.endCrateTime != null and params.endCrateTime != ''"> and crateTime between #{params.beginCrateTime} and #{params.endCrateTime}</if>
+            <if test="WithdrawalNum != null  and WithdrawalNum != ''"> and WithdrawalNum = #{WithdrawalNum}</if>
+            <if test="payeeCode != null  and payeeCode != ''"> and payeeCode = #{payeeCode}</if>
+            <if test="payeePhone != null  and payeePhone != ''"> and payeePhone = #{payeePhone}</if>
+            <if test="createUserId != null "> and createUserId = #{createUserId}</if>
+            <if test="completeTime != null "> and completeTime = #{completeTime}</if>
+        </where>
+    </select>
+    
+    <select id="selectBusWithdrawalById" parameterType="Long" resultMap="BusWithdrawalResult">
+        <include refid="selectBusWithdrawalVo"/>
+        where Id = #{Id}
+    </select>
+
+    <insert id="insertBusWithdrawal" parameterType="BusWithdrawal">
+        insert into bus_withdrawal
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="Id != null">Id,</if>
+            <if test="amount != null">amount,</if>
+            <if test="state != null">state,</if>
+            <if test="remark != null">remark,</if>
+            <if test="remark2 != null">remark2,</if>
+            <if test="crateTime != null">crateTime,</if>
+            <if test="WithdrawalNum != null">WithdrawalNum,</if>
+            <if test="payeeCode != null">payeeCode,</if>
+            <if test="payeePhone != null">payeePhone,</if>
+            <if test="createUserId != null">createUserId,</if>
+            <if test="completeTime != null">completeTime,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="Id != null">#{Id},</if>
+            <if test="amount != null">#{amount},</if>
+            <if test="state != null">#{state},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="remark2 != null">#{remark2},</if>
+            <if test="crateTime != null">#{crateTime},</if>
+            <if test="WithdrawalNum != null">#{WithdrawalNum},</if>
+            <if test="payeeCode != null">#{payeeCode},</if>
+            <if test="payeePhone != null">#{payeePhone},</if>
+            <if test="createUserId != null">#{createUserId},</if>
+            <if test="completeTime != null">#{completeTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateBusWithdrawal" parameterType="BusWithdrawal">
+        update bus_withdrawal
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="amount != null">amount = #{amount},</if>
+            <if test="state != null">state = #{state},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="remark2 != null">remark2 = #{remark2},</if>
+            <if test="crateTime != null">crateTime = #{crateTime},</if>
+            <if test="WithdrawalNum != null">WithdrawalNum = #{WithdrawalNum},</if>
+            <if test="payeeCode != null">payeeCode = #{payeeCode},</if>
+            <if test="payeePhone != null">payeePhone = #{payeePhone},</if>
+            <if test="createUserId != null">createUserId = #{createUserId},</if>
+            <if test="completeTime != null">completeTime = #{completeTime},</if>
+        </trim>
+        where Id = #{Id}
+    </update>
+
+    <delete id="deleteBusWithdrawalById" parameterType="Long">
+        delete from bus_withdrawal where Id = #{Id}
+    </delete>
+
+    <delete id="deleteBusWithdrawalByIds" parameterType="String">
+        delete from bus_withdrawal where Id in 
+        <foreach item="Id" collection="array" open="(" separator="," close=")">
+            #{Id}
+        </foreach>
+    </delete>
+</mapper>
